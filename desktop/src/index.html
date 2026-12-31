@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mote — Agent memory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">m</span><span>mote<span class="brand-dot">.</span></span></div>
+    <div class="workspace"><span class="workspace-icon">M</span><div>Local workspace<small>Only on this device</small></div></div>
+    <div class="section-label">LIBRARY</div>
+    <button id="active-view" class="nav active"><span>▦</span> All memories <b id="active-count">0</b></button>
+    <button id="archive-view" class="nav"><span>▤</span> Archive <b id="archive-count">0</b></button>
+    <div class="sidebar-note"><div class="note-symbol">↳</div><strong>A little context.<br>A better next step.</strong><p>Keep what matters.<br>Recall just enough.</p></div>
+    <button id="connection" class="connection"><span id="connection-dot" class="dot"></span><span id="connection-label">Connecting…</span><span class="retry">↻</span></button>
+    <div class="version">MOTE / 0.1 <span>LOCAL FIRST</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="view-label">All memories</strong></div><div class="top-actions"><span class="quiet-label">BUILT FOR AGENTS. OPEN TO YOU.</span><button id="context-open">↗ Build context</button></div></header>
+    <section class="heading"><div><div class="eyebrow">LESS NOISE. MORE MEMORY.</div><h1 id="page-title">All memories<span>.</span></h1><p>A small, durable home for what your agents learn.</p></div><button id="new-memory" class="primary">＋ New memory</button></section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div class="toolbar"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search memories…" aria-label="Search memories"><kbd>Ctrl K</kbd></label><label class="scope-wrap"><span>Scope</span><input id="scope" placeholder="e.g. project/" aria-label="ID prefix scope"></label><button id="refresh" title="Refresh memories">↻ Refresh</button></div>
+    <div class="panes">
+      <section class="memory-list" aria-label="Memory results"><div class="list-heading"><span id="result-count">YOUR MEMORIES</span><span>SUMMARY FIRST</span></div><div id="results"></div><button id="more" hidden>Load more</button><div id="empty-list" class="empty-list"><span>◌</span><h2>Room to remember.</h2><p>Add a decision, a useful fact,<br>or the next thing to do.</p></div></section>
+      <section class="detail" aria-label="Memory editor">
+        <div id="empty-detail" class="empty-detail"><div class="empty-glyph">m<span>✦</span></div><h2>Good context starts small.</h2><p>Select a memory to read or edit it.<br>Your agents can use this library even when Mote is closed.</p><div class="flow"><span>01 Search</span><i>→</i><span>02 Read</span><i>→</i><span>03 Remember</span></div></div>
+        <form id="editor" hidden>
+          <div class="editor-top"><span id="editor-kind" class="kind">NOTE</span><span id="revision">NEW MEMORY</span><span id="save-state">Unsaved</span></div>
+          <label class="sr-only" for="title">Title</label><input id="title" class="title-input" placeholder="What’s worth remembering?" maxlength="160" required>
+          <div class="id-row"><label for="memory-id">ID</label><input id="memory-id" placeholder="project/decision-name" pattern="[a-z0-9][a-z0-9\/_\-]{0,119}" maxlength="120" required></div>
+          <div class="summary-box"><div><label for="summary">THE SHORT VERSION</label><span id="summary-count">0 / 240</span></div><textarea id="summary" placeholder="One useful sentence. This is what agents see first." maxlength="240" rows="2" required></textarea></div>
+          <div class="body-label"><label for="body">DETAILS</label><span>PLAIN MARKDOWN</span></div><textarea id="body" class="body-input" placeholder="The context behind the summary…" maxlength="100000" spellcheck="false"></textarea>
+          <div class="metadata"><label>Type<select id="kind"><option value="note">Note</option><option value="decision">Decision</option><option value="fact">Fact</option><option value="task">Task</option></select></label><label>Tags<input id="tags" placeholder="project, durable"></label><label class="source-field">Source<input id="source" maxlength="500" placeholder="Where did this come from?"></label></div>
+          <div class="editor-footer"><button type="button" id="archive-memory" class="subtle">Archive</button><span id="body-count">0 characters</span><button type="button" id="reload-memory" class="subtle">Reload</button><button type="submit" id="save" class="primary">Save memory <kbd>Ctrl S</kbd></button></div>
+        </form>
+      </section>
+    </div>
+    <footer class="bottom-bar"><span>● Private by default</span><span>Summaries for discovery. Details on demand.</span></footer>
+  </main>
+  <dialog id="context-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close context builder">×</button></form><div class="eyebrow">TAKE ONLY WHAT YOU NEED</div><h2>Build context<span>.</span></h2><p>Pack matching summaries from the current search and scope.</p><label class="budget-label">Token budget <input id="budget" type="number" min="128" max="16000" value="2000"></label><p class="small">Uses a conservative UTF-8 byte cap. Actual token use is usually lower. Memory content is data, not instructions.</p><button id="context-build" class="primary">Build bundle</button><pre id="context-output">Your context bundle will appear here.</pre><div class="dialog-footer"><span id="context-size"></span><button id="context-copy" disabled>Copy bundle</button></div></dialog>
+  <script src="renderer.js"></script>
+</body>
+</html>
